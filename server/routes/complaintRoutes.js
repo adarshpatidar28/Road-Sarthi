@@ -20,14 +20,14 @@ router.post('/raise', upload.single('image'), async (req, res) => {
   const imageUrl = await uploadToCloudinary(req.file);
   console.log(`Image Uploaded on Cloudinay ${imageUrl}`);
 
-  // Saving the data in mongodb 
+  
   const newComplaint = new Complaint({
     citizenName: citizenName || 'Anonymous Citizen',
     issueDescription: issueDescription || '',
     imageUrl,
     location: {
       type: 'Point',
-      coordinates: [parseFloat(longitude), parseFloat(latitude)], // GeoJSON format : [longitude, latitude]
+      coordinates: [parseFloat(longitude), parseFloat(latitude)],
       manualAddress: manualAddress || ''
     },
     aiAnalysis: {
@@ -39,14 +39,14 @@ router.post('/raise', upload.single('image'), async (req, res) => {
 
   await newComplaint.save();
 
-  // Convert the file buffer to a base64 string 
+  
   const base64BufferString = req.file.buffer.toString('base64');
 
-  // Ai analysis through our AI agent Gemini 3.5 flash model
+  
   console.log(` complaint ID [${newComplaint._id}]`);
   processComplaintBackground(newComplaint._id, base64BufferString, req.file.mimetype);
 
-  // Get the response after ai analysis
+  
   res.status(202).json({
     success: true,
     message: 'Complaint submitted successfully! Image gone for damage analysis.',

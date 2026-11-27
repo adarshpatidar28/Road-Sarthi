@@ -3,15 +3,14 @@ import { v2 as cloudinary } from 'cloudinary';
 import dotenv from 'dotenv';
 
 dotenv.config();
-
-// Configured cloudinary 
+ 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-// This will use Multer to hold files temporary in RAM buffer memory
+
 const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {
@@ -28,10 +27,10 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 } // Maximum 5 MB files
 });
 
-// Converts file into a Base64 string for a errorless upload
+
 export const uploadToCloudinary = async (file) => {
   try {
-    // Convert buffer to base64 string 
+    
     const base64Image = file.buffer.toString('base64');
     const dataURI = `data:${file.mimetype};base64,${base64Image}`;
 
@@ -40,7 +39,7 @@ export const uploadToCloudinary = async (file) => {
       resource_type: 'auto'
     });
 
-    return result.secure_url; // Returns our URL after uplaoding on cloudinary
+    return result.secure_url; 
   } catch (error) {
     console.error("Cloudinary Internal Failure:", error.message);
     throw new Error(`Cloudinary New Error: ${error.message}`);

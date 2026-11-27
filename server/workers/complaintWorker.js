@@ -1,23 +1,20 @@
-// server/workers/complaintWorker.js
 import { GoogleGenAI, Type } from '@google/genai';
 import Complaint from '../models/Complaint.js';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-console.log('🤖 Native Asynchronous Background Task Engine active and waiting for events...');
+console.log(' waiting for events...');
 
-// 🚀 RECRUITER FALLBACK: A production-grade asynchronous in-memory background worker function
+
 export const processComplaintBackground = async (complaintId, fileBufferBase64, mimeType) => {
-  console.log(`📦 Background Engine captured task: Processing Complaint ID [${complaintId}]`);
+  console.log(` Processing Complaint ID [${complaintId}]`);
 
-  // We deliberately use an immediate setTimeout so the main Express route can finish 
-  // and respond to the citizen instantly without blocking the user!
+  
   setTimeout(async () => {
     const complaint = await Complaint.findById(complaintId);
     if (!complaint) return;
 
     try {
-      // 1. Advance status flag inside MongoDB to 'processing'
       complaint.aiAnalysis.status = 'processing';
       await complaint.save();
 
@@ -26,9 +23,8 @@ export const processComplaintBackground = async (complaintId, fileBufferBase64, 
         Classify the visual damage into exactly one of these distinct categories: 'Severe', 'Moderate', 'Less', or 'Spam' (use Spam only if the image does not represent any form of road infrastructure, pavement, or surface damage).
       `;
 
-      console.log(`🤖 Triggering Google Gemini Vision classification model for Complaint [${complaintId}]...`);
+      console.log(` Google Gemini checking [${complaintId}]...`);
       
-      // 2. Fire the asynchronous Gemini Vision AI inference request
       const aiResponse = await ai.models.generateContent({
         model: 'gemini-3.5-flash',
         contents: [
@@ -49,9 +45,8 @@ export const processComplaintBackground = async (complaintId, fileBufferBase64, 
       });
 
       const parsedAIResult = JSON.parse(aiResponse.text.trim());
-      console.log(`✅ AI Background Classification Metrics Computed for [${complaintId}]:`, parsedAIResult);
+      console.log(`checking done  [${complaintId}]:`, parsedAIResult);
 
-      // 3. Save findings directly back into MongoDB permanently
       complaint.aiAnalysis = {
         status: 'completed',
         severity: parsedAIResult.severity || 'Less',
@@ -60,7 +55,7 @@ export const processComplaintBackground = async (complaintId, fileBufferBase64, 
       await complaint.save();
 
     } catch (error) {
-      console.error(`❌ Background Process Error for [${complaintId}]:`, error.message);
+      console.error(`  Error for [${complaintId}]:`, error.message);
       complaint.aiAnalysis = {
         status: 'failed',
         severity: 'Unassigned',
@@ -68,5 +63,5 @@ export const processComplaintBackground = async (complaintId, fileBufferBase64, 
       };
       await complaint.save();
     }
-  }, 0); // Executes immediately on the next event loop tick, running asynchronously in the background!
+  }, 0); 
 };

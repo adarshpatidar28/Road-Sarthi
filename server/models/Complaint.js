@@ -76,4 +76,4 @@ const ComplaintSchema = new mongoose.Schema({
 ComplaintSchema.index({ location: '2dsphere' });
 
 const Complaint = mongoose.model('Complaint', ComplaintSchema);
-export default Complaint;
+export default Complaint; 

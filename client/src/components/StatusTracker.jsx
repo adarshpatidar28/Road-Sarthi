@@ -11,7 +11,7 @@ export default function StatusTracker({ complaints, setView }) {
           <h3 className="text-xl font-black text-slate-900 tracking-tight">Public Damage Track Records</h3>
           <p className="text-[11px] text-slate-400 font-medium">Real-time verified listings powered via synchronization networks.</p>
         </div>
-        <button 
+        <button
           onClick={() => setView('landing')}
           className="flex items-center gap-1 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg transition"
         >
@@ -32,18 +32,20 @@ export default function StatusTracker({ complaints, setView }) {
               <div>
                 {/* Image Link Canvas Display Profile Frame */}
                 <div className="relative">
-                  <img src={`https://road-sarthi.onrender.com${item.imageUrl}`} alt="Defect Visual Canvas" className="h-40 w-full object-cover bg-slate-100" />
+                  <img
+                    src={item.imageUrl?.startsWith('http') ? item.imageUrl : `https://road-sarthi.onrender.com${item.imageUrl}`}
+                    alt="Defect Visual Canvas"
+                    className="h-40 w-full object-cover bg-slate-100"
+                  />
                   <div className="absolute top-2 left-2 flex gap-1.5">
-                    <span className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm ${
-                      item.aiAnalysis?.severity === 'Severe' ? 'bg-red-600 text-white' :
-                      item.aiAnalysis?.severity === 'Moderate' ? 'bg-amber-500 text-slate-950' : 'bg-green-600 text-white'
-                    }`}>
+                    <span className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm ${item.aiAnalysis?.severity === 'Severe' ? 'bg-red-600 text-white' :
+                        item.aiAnalysis?.severity === 'Moderate' ? 'bg-amber-500 text-slate-950' : 'bg-green-600 text-white'
+                      }`}>
                       AI: {item.aiAnalysis?.severity || 'Scanning'}
                     </span>
-                    <span className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm ${
-                      item.pwdAction?.status === 'Done' ? 'bg-emerald-600 text-white' :
-                      item.pwdAction?.status === 'Work in Progress' ? 'bg-blue-600 text-white' : 'bg-slate-700 text-white'
-                    }`}>
+                    <span className={`text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm ${item.pwdAction?.status === 'Done' ? 'bg-emerald-600 text-white' :
+                        item.pwdAction?.status === 'Work in Progress' ? 'bg-blue-600 text-white' : 'bg-slate-700 text-white'
+                      }`}>
                       PWD: {item.pwdAction?.status}
                     </span>
                   </div>
